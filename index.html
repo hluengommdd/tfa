@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escala de Tolerancia a la Frustración para Adolescentes (TFA)</title>
+    <style>
+        :root {
+            --color-primary: #33808d;
+            --color-primary-hover: #1d7480;
+            --color-primary-light: rgba(51, 128, 141, 0.1);
+            --color-background: #fcfcf9;
+            --color-surface: #fffffe;
+            --color-text: #13343b;
+            --color-text-secondary: #626c71;
+            --color-border: rgba(94, 82, 64, 0.2);
+            --color-success: #33808d;
+            --color-warning: #e68161;
+            --radius-base: 8px;
+            --radius-lg: 12px;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-background: #1f2121;
+                --color-surface: #262828;
+                --color-text: #f5f5f5;
+                --color-text-secondary: rgba(167, 169, 169, 0.7);
+                --color-border: rgba(119, 124, 124, 0.3);
+                --color-primary-light: rgba(50, 184, 198, 0.15);
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif;
+            background: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--color-surface);
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 24px;
+            border-bottom: 2px solid var(--color-border);
+        }
+
+        h1 {
+            color: var(--color-primary);
+            font-size: 32px;
+            margin-bottom: 12px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: var(--color-text-secondary);
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--radius-base);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--color-primary-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(51, 128, 141, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1.5px solid var(--color-border);
+            color: var(--color-text);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-primary-light);
+            border-color: var(--color-primary);
+        }
+
+        .icon {
+            width: 18px;
+            height: 18px;
+        }
+
+        .form-section {
+            margin-bottom: 40px;
+        }
+
+        .form-section h2 {
+            font-size: 22px;
+            color: var(--color-primary);
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--color-border);
+            font-weight: 600;
+        }
+
+        .form-section h3 {
+            font-size: 19px;
+            color: var(--color-text);
+            margin-bottom: 16px;
+            margin-top: 32px;
+            font-weight: 600;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: var(--color-text);
+        }
+
+        input[type="text"],
+        input[type="date"],
+        input[type="number"] {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid var(--color-border);
+            border-radius: var(--radius-base);
+            font-size: 14px;
+            background: var(--color-surface);
+            color: var(--color-text);
+            transition: border-color 0.2s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="date"]:focus,
+        input[type="number"]:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px var(--color-primary-light);
+        }
+
+        .items-container {
+            margin-top: 20px;
+            margin-bottom: 24px;
+        }
+
+        .item-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 24px;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            background: var(--color-surface);
+            border: 1.5px solid var(--color-border);
+            border-radius: var(--radius-base);
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .item-row:hover {
+            border-color: var(--color-primary);
+            box-shadow: 0 2px 8px rgba(51, 128, 141, 0.1);
+        }
+
+        .item-text {
+            font-size: 15px;
+            line-height: 1.5;
+            color: var(--color-text);
+        }
+
+        .item-number {
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-right: 8px;
+        }
+
+        .radio-options {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .radio-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .radio-option input[type="radio"] {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            accent-color: var(--color-primary);
+        }
+
+        .radio-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+        }
+
+        .dimension-subtitle {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            font-style: italic;
+            margin-top: -8px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .subtotal {
+            background: var(--color-primary-light);
+            padding: 16px 20px;
+            border-radius: var(--radius-base);
+            text-align: right;
+            font-weight: 600;
+            margin-top: 16px;
+            border-left: 4px solid var(--color-primary);
+            font-size: 15px;
+        }
+
+        .results-section {
+            background: var(--color-primary-light);
+            padding: 32px;
+            border-radius: var(--radius-lg);
+            margin-top: 40px;
+            border: 1.5px solid var(--color-border);
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .result-card {
+            background: var(--color-surface);
+            padding: 24px;
+            border-radius: var(--radius-base);
+            border: 1.5px solid var(--color-border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .result-card h4 {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .result-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--color-primary);
+            letter-spacing: -1px;
+        }
+
+        .result-label {
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 12px;
+            padding: 10px 16px;
+            border-radius: var(--radius-base);
+            text-align: center;
+        }
+
+        .nivel-alto {
+            background: rgba(51, 128, 141, 0.15);
+            color: var(--color-success);
+        }
+
+        .nivel-medio-alto {
+            background: rgba(51, 128, 141, 0.1);
+            color: var(--color-primary);
+        }
+
+        .nivel-medio {
+            background: rgba(230, 129, 97, 0.1);
+            color: var(--color-warning);
+        }
+
+        .nivel-bajo {
+            background: rgba(192, 21, 47, 0.1);
+            color: #c0152f;
+        }
+
+        .results-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 24px;
+            border: 1.5px solid var(--color-border);
+            border-radius: var(--radius-base);
+            overflow: hidden;
+        }
+
+        .results-table th,
+        .results-table td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .results-table th {
+            background: var(--color-primary-light);
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--color-text);
+        }
+
+        .results-table td {
+            background: var(--color-surface);
+            font-size: 14px;
+        }
+
+        .results-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .results-table td:nth-child(2),
+        .results-table td:nth-child(3),
+        .results-table td:nth-child(4) {
+            text-align: center;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1.5px solid var(--color-border);
+            border-radius: var(--radius-base);
+            font-size: 14px;
+            font-family: inherit;
+            background: var(--color-surface);
+            color: var(--color-text);
+            resize: vertical;
+            min-height: 110px;
+            line-height: 1.6;
+            transition: border-color 0.2s ease;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px var(--color-primary-light);
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+            .actions {
+                display: none;
+            }
+        }
+
+        .intro-text {
+            background: var(--color-primary-light);
+            padding: 24px;
+            border-radius: var(--radius-base);
+            margin-bottom: 32px;
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .intro-text p {
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .intro-text ul {
+            margin-left: 20px;
+            margin-top: 12px;
+        }
+
+        .intro-text li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .instructions {
+            background: rgba(230, 129, 97, 0.08);
+            padding: 24px;
+            border-radius: var(--radius-base);
+            margin-bottom: 28px;
+            border-left: 4px solid var(--color-warning);
+        }
+
+        .scale-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .scale-item {
+            text-align: center;
+            padding: 14px 8px;
+            background: var(--color-surface);
+            border-radius: var(--radius-base);
+            border: 1.5px solid var(--color-border);
+            transition: all 0.2s ease;
+        }
+
+        .scale-item:hover {
+            border-color: var(--color-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(51, 128, 141, 0.1);
+        }
+
+        .scale-item strong {
+            display: block;
+            color: var(--color-primary);
+            font-size: 20px;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .scale-item span {
+            font-size: 12px;
+            color: var(--color-text-secondary);
+            line-height: 1.3;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 24px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .item-row {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .radio-options {
+                justify-content: center;
+            }
+
+            .scale-info {
+                grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Escala de Tolerancia a la Frustración para Adolescentes (TFA)</h1>
+            <p class="subtitle">Instrumento de Evaluación Socioemocional</p>
+        </div>
+
+        <div class="intro-text">
+            <p><strong>Introducción:</strong></p>
+            <p>La Escala de Tolerancia a la Frustración para Adolescentes (TFA) es un instrumento diseñado para evaluar la capacidad de los y las adolescentes para manejar situaciones adversas, desafíos académicos y emocionales que se presentan en el contexto educativo y personal.</p>
+            <p><strong>Objetivos del instrumento:</strong></p>
+            <ul>
+                <li>Evaluar la capacidad de tolerancia a la frustración en adolescentes en contextos educativos</li>
+                <li>Identificar dimensiones específicas que requieren apoyo y acompañamiento</li>
+                <li>Proporcionar información relevante para el diseño de estrategias de intervención socioemocional</li>
+                <li>Facilitar el seguimiento del desarrollo de habilidades de regulación emocional</li>
+            </ul>
+        </div>
+
+        <div class="form-section">
+            <h2>Información General</h2>
+            <div class="info-grid">
+                <div class="form-group">
+                    <label for="nombre">Nombre del/la estudiante:</label>
+                    <input type="text" id="nombre" placeholder="Nombre completo">
+                </div>
+                <div class="form-group">
+                    <label for="edad">Edad:</label>
+                    <input type="number" id="edad" min="12" max="19" placeholder="Ej: 15">
+                </div>
+                <div class="form-group">
+                    <label for="curso">Curso:</label>
+                    <input type="text" id="curso" placeholder="Ej: 2° Medio B">
+                </div>
+                <div class="form-group">
+                    <label for="fecha">Fecha de aplicación:</label>
+                    <input type="date" id="fecha">
+                </div>
+            </div>
+            <div class="info-grid">
+                <div class="form-group">
+                    <label for="establecimiento">Establecimiento educacional:</label>
+                    <input type="text" id="establecimiento" placeholder="Nombre del establecimiento">
+                </div>
+                <div class="form-group">
+                    <label for="evaluador">Evaluador/a:</label>
+                    <input type="text" id="evaluador" placeholder="Nombre del evaluador">
+                </div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>Instrucciones de aplicación</h3>
+            <p><strong>Para el evaluador/a:</strong> Este instrumento consta de 21 ítems organizados en cuatro dimensiones fundamentales. Cada ítem debe ser evaluado considerando el comportamiento habitual del o la adolescente durante los últimos dos meses.</p>
+            
+            <div class="scale-info">
+                <div class="scale-item">
+                    <strong>1</strong>
+                    <span>Nunca</span>
+                </div>
+                <div class="scale-item">
+                    <strong>2</strong>
+                    <span>Rara vez<br>(&lt;25%)</span>
+                </div>
+                <div class="scale-item">
+                    <strong>3</strong>
+                    <span>Algunas veces<br>(25-50%)</span>
+                </div>
+                <div class="scale-item">
+                    <strong>4</strong>
+                    <span>Frecuentemente<br>(50-75%)</span>
+                </div>
+                <div class="scale-item">
+                    <strong>5</strong>
+                    <span>Siempre<br>(&gt;75%)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h2>Dimensiones e Ítems de Evaluación</h2>
+
+            <h3>Dimensión 1: Regulación Emocional ante Dificultades</h3>
+            <p class="dimension-subtitle">Evalúa la capacidad del o la adolescente para identificar, comprender y gestionar sus emociones cuando enfrenta situaciones desafiantes o adversas.</p>
+            
+            <div class="items-container">
+                <div class="item-row">
+                    <div class="item-text">
+                        <span class="item-number">1.</span>
+                        Mantiene la calma cuando las cosas no salen como esperaba
+                    </div>
+                    <div class="radio-options">
+                        <label class="radio-option">
+                            <input type="radio" name="item1" value="1" onchange="calcularResultados()">
+                            <span class="radio-label">1</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item1" value="2" onchange="calcularResultados()">
+                            <span class="radio-label">2</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item1" value="3" onchange="calcularResultados()">
+                            <span class="radio-label">3</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item1" value="4" onchange="calcularResultados()">
+                            <span class="radio-label">4</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item1" value="5" onchange="calcularResultados()">
+                            <span class="radio-label">5</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="item-row">
+                    <div class="item-text">
+                        <span class="item-number">2.</span>
+                        Expresa sus emociones de manera apropiada ante situaciones difíciles
+                    </div>
+                    <div class="radio-options">
+                        <label class="radio-option">
+                            <input type="radio" name="item2" value="1" onchange="calcularResultados()">
+                            <span class="radio-label">1</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item2" value="2" onchange="calcularResultados()">
+                            <span class="radio-label">2</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item2" value="3" onchange="calcularResultados()">
+                            <span class="radio-label">3</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item2" value="4" onchange="calcularResultados()">
+                            <span class="radio-label">4</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item2" value="5" onchange="calcularResultados()">
+                            <span class="radio-label">5</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="item-row">
+                    <div class="item-text">
+                        <span class="item-number">3.</span>
+                        Reconoce y nombra sus emociones cuando está frustrado/a
+                    </div>
+                    <div class="radio-options">
+                        <label class="radio-option">
+                            <input type="radio" name="item3" value="1" onchange="calcularResultados()">
+                            <span class="radio-label">1</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item3" value="2" onchange="calcularResultados()">
+                            <span class="radio-label">2</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item3" value="3" onchange="calcularResultados()">
+                            <span class="radio-label">3</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item3" value="4" onchange="calcularResultados()">
+                            <span class="radio-label">4</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item3" value="5" onchange="calcularResultados()">
+                            <span class="radio-label">5</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="item-row">
+                    <div class="item-text">
+                        <span class="item-number">4.</span>
+                        Busca estrategias para calmarse cuando se siente abrumado/a
+                    </div>
+                    <div class="radio-options">
+                        <label class="radio-option">
+                            <input type="radio" name="item4" value="1" onchange="calcularResultados()">
+                            <span class="radio-label">1</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item4" value="2" onchange="calcularResultados()">
+                            <span class="radio-label">2</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item4" value="3" onchange="calcularResultados()">
+                            <span class="radio-label">3</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item4" value="4" onchange="calcularResultados()">
+                            <span class="radio-label">4</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item4" value="5" onchange="calcularResultados()">
+                            <span class="radio-label">5</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="item-row">
+                    <div class="item-text">
+                        <span class="item-number">5.</span>
+                        Evita reacciones impulsivas cuando enfrenta obstáculos
+                    </div>
+                    <div class="radio-options">
+                        <label class="radio-option">
+                            <input type="radio" name="item5" value="1" onchange="calcularResultados()">
+                            <span class="radio-label">1</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item5" value="2" onchange="calcularResultados()">
+                            <span class="radio-label">2</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item5" value="3" onchange="calcularResultados()">
+                            <span class="radio-label">3</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item5" value="4" onchange="calcularResultados()">
+                            <span class="radio-label">4</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item5" value="5" onchange="calcularResultados()">
+                            <span class="radio-label">5</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="item-row">
+                    <div class="item-text">
+                        <span class="item-number">6.</span>
+                        Acepta que cometer errores es parte del aprendizaje
+                    </div>
+                    <div class="radio-options">
+                        <label class="radio-option">
+                            <input type="radio" name="item6" value="1" onchange="calcularResultados()">
+                            <span class="radio-label">1</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item6" value="2" onchange="calcularResultados()">
+                            <span class="radio-label">2</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item6" value="3" onchange="calcularResultados()">
+                            <span class="radio-label">3</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item6" value="4" onchange="calcularResultados()">
+                            <span class="radio-label">4</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item6" value="5" onchange="calcularResultados()">
+                            <span class="radio-label">5</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="item-row">
+                    <div class="item-text">
+                        <span class="item-number">7.</span>
+                        Puede recuperarse emocionalmente después de una experiencia negativa
+                    </div>
+                    <div class="radio-options">
+                        <label class="radio-option">
+                            <input type="radio" name="item7" value="1" onchange="calcularResultados()">
+                            <span class="radio-label">1</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item7" value="2" onchange="calcularResultados()">
+                            <span class="radio-label">2</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item7" value="3" onchange="calcularResultados()">
+                            <span class="radio-label">3</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item7" value="4" onchange="calcularResultados()">
+                            <span class="radio-label">4</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item7" value="5" onchange="calcularResultados()">
+                            <span class="radio-label">5</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="subtotal">Subtotal Dimensión 1: <span id="subtotal1">0</span> / 35 puntos</div>
+
+            <h3>Dimensión 2: Perseverancia y Manejo del Fracaso</h3>
+            <p class="dimension-subtitle">Mide la capacidad para persistir en tareas desafiantes y manejar situaciones de fracaso o resultados no deseados de manera constructiva.</p>
+            
+            <div class="items-container">
+                <div class="item-row">
+                    <div class="item-text">
+                        <span class="item-number">8.</span>
+                        Continúa intentando resolver problemas a pesar de las dificultades
+                    </div>
+                    <div class="radio-options">
+                        <label class="radio-option">
+                            <input type="radio" name="item8" value="1" onchange="calcularResultados()">
+                            <span class="radio-label">1</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item8" value="2" onchange="calcularResultados()">
+                            <span class="radio-label">2</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item8" value="3" onchange="calcularResultados()">
+                            <span class="radio-label">3</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item8" value="4" onchange="calcularResultados()">
+                            <span class="radio-label">4</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item8" value="5" onchange="calcularResultados()">
+                            <span class="radio-label">5</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="item-row">
+                    <div class="item-text">
+                        <span class="item-number">9.</span>
+                        No se rinde fácilmente cuando una tarea es complicada
+                    </div>
+                    <div class="radio-options">
+                        <label class="radio-option">
+                            <input type="radio" name="item9" value="1" onchange="calcularResultados()">
+                            <span class="radio-label">1</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item9" value="2" onchange="calcularResultados()">
+                            <span class="radio-label">2</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item9" value="3" onchange="calcularResultados()">
+                            <span class="radio-label">3</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item9" value="4" onchange="calcularResultados()">
+                            <span class="radio-label">4</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item9" value="5" onchange="calcularResultados()">
+                            <span class="radio-label">5</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="item-row">
+                    <div class="item-text">
+                        <span class="item-number">10.</span>
+                        Busca alternativas cuando su primera estrategia no funciona
+                    </div>
+                    <div class="radio-options">
+                        <label class="radio-option">
+                            <input type="radio" name="item10" value="1" onchange="calcularResultados()">
+                            <span class="radio-label">1</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item10" value="2" onchange="calcularResultados()">
+                            <span class="radio-label">2</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item10" value="3" onchange="calcularResultados()">
+                            <span class="radio-label">3</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item10" value="4" onchange="calcularResultados()">
+                            <span class="radio-label">4</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item10" value="5" onchange="calcularResultados()">
+                            <span class="radio-label">5</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="item-row">
+                    <div class="item-text">
+                        <span class="item-number">11.</span>
+                        Aprende de sus errores para mejorar en el futuro
+                    </div>
+                    <div class="radio-options">
+                        <label class="radio-option">
+                            <input type="radio" name="item11" value="1" onchange="calcularResultados()">
+                            <span class="radio-label">1</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item11" value="2" onchange="calcularResultados()">
+                            <span class="radio-label">2</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item11" value="3" onchange="calcularResultados()">
+                            <span class="radio-label">3</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item11" value="4" onchange="calcularResultados()">
+                            <span class="radio-label">4</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item11" value="5" onchange="calcularResultados()">
+                            <span class="radio-label">5</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="item-row">
+                    <div class="item-text">
+                        <span class="item-number">12.</span>
+                        Mantiene una actitud positiva después de obtener resultados no esperados
+                    </div>
+                    <div class="radio-options">
+                        <label class="radio-option">
+                            <input type="radio" name="item12" value="1" onchange="calcularResultados()">
+                            <span class="radio-label">1</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item12" value="2" onchange="calcularResultados()">
+                            <span class="radio-label">2</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item12" value="3" onchange="calcularResultados()">
+                            <span class="radio-label">3</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item12" value="4" onchange="calcularResultados()">
+                            <span class="radio-label">4</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item12" value="5" onchange="calcularResultados()">
+                            <span class="radio-label">5</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="subtotal">Subtotal Dimensión 2: <span id="subtotal2">0</span> / 25 puntos</div>
+
+            <h3>Dimensión 3: Flexibilidad Cognitiva y Adaptación</h3>
+            <p class="dimension-subtitle">Evalúa la capacidad para adaptarse a cambios, modificar estrategias y considerar diferentes perspectivas ante situaciones problemáticas.</p>
+            
+            <div class="items-container">
+                <div class="item-row">
+                    <div class="item-text">
+                        <span class="item-number">13.</span>
+                        Se adapta con facilidad a cambios en rutinas o planes
+                    </div>
+                    <div class="radio-options">
+                        <label class="radio-option">
+                            <input type="radio" name="item13" value="1" onchange="calcularResultados()">
+                            <span class="radio-label">1</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item13" value="2" onchange="calcularResultados()">
+                            <span class="radio-label">2</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item13" value="3" onchange="calcularResultados()">
+                            <span class="radio-label">3</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item13" value="4" onchange="calcularResultados()">
+                            <span class="radio-label">4</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item13" value="5" onchange="calcularResultados()">
+                            <span class="radio-label">5</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="item-row">
+                    <div class="item-text">
+                        <span class="item-number">14.</span>
+                        Acepta sugerencias y feedback de docentes o compañeros/as
+                    </div>
+                    <div class="radio-options">
+                        <label class="radio-option">
+                            <input type="radio" name="item14" value="1" onchange="calcularResultados()">
+                            <span class="radio-label">1</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item14" value="2" onchange="calcularResultados()">
+                            <span class="radio-label">2</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item14" value="3" onchange="calcularResultados()">
+                            <span class="radio-label">3</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item14" value="4" onchange="calcularResultados()">
+                            <span class="radio-label">4</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item14" value="5" onchange="calcularResultados()">
+                            <span class="radio-label">5</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="item-row">
+                    <div class="item-text">
+                        <span class="item-number">15.</span>
+                        Considera diferentes formas de abordar un problema
+                    </div>
+                    <div class="radio-options">
+                        <label class="radio-option">
+                            <input type="radio" name="item15" value="1" onchange="calcularResultados()">
+                            <span class="radio-label">1</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item15" value="2" onchange="calcularResultados()">
+                            <span class="radio-label">2</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item15" value="3" onchange="calcularResultados()">
+                            <span class="radio-label">3</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item15" value="4" onchange="calcularResultados()">
+                            <span class="radio-label">4</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item15" value="5" onchange="calcularResultados()">
+                            <span class="radio-label">5</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="item-row">
+                    <div class="item-text">
+                        <span class="item-number">16.</span>
+                        Puede cambiar de estrategia cuando la situación lo requiere
+                    </div>
+                    <div class="radio-options">
+                        <label class="radio-option">
+                            <input type="radio" name="item16" value="1" onchange="calcularResultados()">
+                            <span class="radio-label">1</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item16" value="2" onchange="calcularResultados()">
+                            <span class="radio-label">2</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item16" value="3" onchange="calcularResultados()">
+                            <span class="radio-label">3</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item16" value="4" onchange="calcularResultados()">
+                            <span class="radio-label">4</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item16" value="5" onchange="calcularResultados()">
+                            <span class="radio-label">5</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="item-row">
+                    <div class="item-text">
+                        <span class="item-number">17.</span>
+                        Muestra apertura para intentar nuevas formas de hacer las cosas
+                    </div>
+                    <div class="radio-options">
+                        <label class="radio-option">
+                            <input type="radio" name="item17" value="1" onchange="calcularResultados()">
+                            <span class="radio-label">1</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item17" value="2" onchange="calcularResultados()">
+                            <span class="radio-label">2</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item17" value="3" onchange="calcularResultados()">
+                            <span class="radio-label">3</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item17" value="4" onchange="calcularResultados()">
+                            <span class="radio-label">4</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item17" value="5" onchange="calcularResultados()">
+                            <span class="radio-label">5</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="subtotal">Subtotal Dimensión 3: <span id="subtotal3">0</span> / 25 puntos</div>
+
+            <h3>Dimensión 4: Tolerancia Social y Manejo de Conflictos</h3>
+            <p class="dimension-subtitle">Mide la capacidad para tolerar situaciones interpersonales desafiantes y manejar conflictos de manera constructiva en el contexto social y escolar.</p>
+            
+            <div class="items-container">
+                <div class="item-row">
+                    <div class="item-text">
+                        <span class="item-number">18.</span>
+                        Maneja desacuerdos con compañeros/as de manera respetuosa
+                    </div>
+                    <div class="radio-options">
+                        <label class="radio-option">
+                            <input type="radio" name="item18" value="1" onchange="calcularResultados()">
+                            <span class="radio-label">1</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item18" value="2" onchange="calcularResultados()">
+                            <span class="radio-label">2</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item18" value="3" onchange="calcularResultados()">
+                            <span class="radio-label">3</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item18" value="4" onchange="calcularResultados()">
+                            <span class="radio-label">4</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item18" value="5" onchange="calcularResultados()">
+                            <span class="radio-label">5</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="item-row">
+                    <div class="item-text">
+                        <span class="item-number">19.</span>
+                        Acepta que no siempre puede tener la razón o ganar
+                    </div>
+                    <div class="radio-options">
+                        <label class="radio-option">
+                            <input type="radio" name="item19" value="1" onchange="calcularResultados()">
+                            <span class="radio-label">1</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item19" value="2" onchange="calcularResultados()">
+                            <span class="radio-label">2</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item19" value="3" onchange="calcularResultados()">
+                            <span class="radio-label">3</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item19" value="4" onchange="calcularResultados()">
+                            <span class="radio-label">4</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item19" value="5" onchange="calcularResultados()">
+                            <span class="radio-label">5</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="item-row">
+                    <div class="item-text">
+                        <span class="item-number">20.</span>
+                        Tolera esperar su turno o posponer gratificaciones
+                    </div>
+                    <div class="radio-options">
+                        <label class="radio-option">
+                            <input type="radio" name="item20" value="1" onchange="calcularResultados()">
+                            <span class="radio-label">1</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item20" value="2" onchange="calcularResultados()">
+                            <span class="radio-label">2</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item20" value="3" onchange="calcularResultados()">
+                            <span class="radio-label">3</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item20" value="4" onchange="calcularResultados()">
+                            <span class="radio-label">4</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item20" value="5" onchange="calcularResultados()">
+                            <span class="radio-label">5</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="item-row">
+                    <div class="item-text">
+                        <span class="item-number">21.</span>
+                        Busca soluciones pacíficas ante conflictos con otros/as
+                    </div>
+                    <div class="radio-options">
+                        <label class="radio-option">
+                            <input type="radio" name="item21" value="1" onchange="calcularResultados()">
+                            <span class="radio-label">1</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item21" value="2" onchange="calcularResultados()">
+                            <span class="radio-label">2</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item21" value="3" onchange="calcularResultados()">
+                            <span class="radio-label">3</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item21" value="4" onchange="calcularResultados()">
+                            <span class="radio-label">4</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="item21" value="5" onchange="calcularResultados()">
+                            <span class="radio-label">5</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="subtotal">Subtotal Dimensión 4: <span id="subtotal4">0</span> / 20 puntos</div>
+        </div>
+
+        <div class="results-section">
+            <h2>Interpretación de Resultados</h2>
+            
+            <div class="results-grid">
+                <div class="result-card">
+                    <h4>Puntuación Total</h4>
+                    <div class="result-value"><span id="totalPuntos">0</span><span style="font-size: 18px; color: var(--color-text-secondary);"> / 105</span></div>
+                    <div class="result-label" id="nivelGeneral">Incompleto</div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 30px; margin-bottom: 15px;">Resultados por Dimensión</h3>
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>Dimensión</th>
+                        <th>Puntuación</th>
+                        <th>Porcentaje</th>
+                        <th>Nivel</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1. Regulación Emocional</td>
+                        <td><span id="dim1Puntos">0</span> / 35</td>
+                        <td><span id="dim1Porcentaje">0</span>%</td>
+                        <td id="dim1Nivel">-</td>
+                    </tr>
+                    <tr>
+                        <td>2. Perseverancia y Manejo del Fracaso</td>
+                        <td><span id="dim2Puntos">0</span> / 25</td>
+                        <td><span id="dim2Porcentaje">0</span>%</td>
+                        <td id="dim2Nivel">-</td>
+                    </tr>
+                    <tr>
+                        <td>3. Flexibilidad Cognitiva</td>
+                        <td><span id="dim3Puntos">0</span> / 25</td>
+                        <td><span id="dim3Porcentaje">0</span>%</td>
+                        <td id="dim3Nivel">-</td>
+                    </tr>
+                    <tr>
+                        <td>4. Tolerancia Social</td>
+                        <td><span id="dim4Puntos">0</span> / 20</td>
+                        <td><span id="dim4Porcentaje">0</span>%</td>
+                        <td id="dim4Nivel">-</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="form-section">
+            <h2>Análisis Cualitativo</h2>
+            
+            <div class="form-group">
+                <label for="fortalezas">Fortalezas identificadas:</label>
+                <textarea id="fortalezas" placeholder="Describe las áreas en las que el/la estudiante muestra mayor capacidad de tolerancia a la frustración..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="mejoras">Áreas de mejora identificadas:</label>
+                <textarea id="mejoras" placeholder="Describe las dimensiones o comportamientos específicos que requieren apoyo..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="observaciones">Observaciones adicionales:</label>
+                <textarea id="observaciones" placeholder="Incluye cualquier información relevante sobre el contexto, situaciones específicas observadas o factores que puedan estar influyendo en los resultados..."></textarea>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="btn btn-primary" onclick="imprimirPDF()">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/>
+                    <path d="M6 14h12v8H6z"/>
+                </svg>
+                Imprimir / Guardar PDF
+            </button>
+            <button class="btn btn-secondary" onclick="generarInformePDF()">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                    <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
+                </svg>
+                Generar Informe PDF
+            </button>
+            <button class="btn btn-secondary" onclick="limpiarCuestionario()" style="background: rgba(230, 129, 97, 0.1); border-color: var(--color-warning); color: var(--color-warning);">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+                </svg>
+                Limpiar Cuestionario
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('fecha').valueAsDate = new Date();
+
+        function calcularResultados() {
+            const dim1 = calcularDimension([1, 2, 3, 4, 5, 6, 7]);
+            const dim2 = calcularDimension([8, 9, 10, 11, 12]);
+            const dim3 = calcularDimension([13, 14, 15, 16, 17]);
+            const dim4 = calcularDimension([18, 19, 20, 21]);
+
+            document.getElementById('subtotal1').textContent = dim1;
+            document.getElementById('subtotal2').textContent = dim2;
+            document.getElementById('subtotal3').textContent = dim3;
+            document.getElementById('subtotal4').textContent = dim4;
+
+            const total = dim1 + dim2 + dim3 + dim4;
+            document.getElementById('totalPuntos').textContent = total;
+
+            const nivelGeneral = obtenerNivelGeneral(total);
+            const elementoNivel = document.getElementById('nivelGeneral');
+            elementoNivel.textContent = nivelGeneral.texto;
+            elementoNivel.className = 'result-label ' + nivelGeneral.clase;
+
+            actualizarDimension(1, dim1, 35);
+            actualizarDimension(2, dim2, 25);
+            actualizarDimension(3, dim3, 25);
+            actualizarDimension(4, dim4, 20);
+        }
+
+        function calcularDimension(items) {
+            let suma = 0;
+            for (let item of items) {
+                const seleccionado = document.querySelector(`input[name="item${item}"]:checked`);
+                if (seleccionado) {
+                    suma += parseInt(seleccionado.value);
+                }
+            }
+            return suma;
+        }
+
+        function obtenerNivelGeneral(puntos) {
+            if (puntos === 0) {
+                return { texto: 'Incompleto', clase: '' };
+            } else if (puntos >= 85) {
+                return { texto: 'Alto - Excelente tolerancia', clase: 'nivel-alto' };
+            } else if (puntos >= 63) {
+                return { texto: 'Medio-Alto - Buena tolerancia', clase: 'nivel-medio-alto' };
+            } else if (puntos >= 42) {
+                return { texto: 'Medio - Requiere apoyo', clase: 'nivel-medio' };
+            } else {
+                return { texto: 'Bajo - Intervención prioritaria', clase: 'nivel-bajo' };
+            }
+        }
+
+        function actualizarDimension(num, puntos, maximo) {
+            const porcentaje = Math.round((puntos / maximo) * 100);
+            
+            document.getElementById(`dim${num}Puntos`).textContent = puntos;
+            document.getElementById(`dim${num}Porcentaje`).textContent = porcentaje;
+            
+            let nivel = '-';
+            if (puntos > 0) {
+                if (porcentaje >= 80) nivel = 'Alto';
+                else if (porcentaje >= 60) nivel = 'Medio-Alto';
+                else if (porcentaje >= 40) nivel = 'Medio';
+                else nivel = 'Bajo';
+            }
+            document.getElementById(`dim${num}Nivel`).textContent = nivel;
+        }
+
+        function imprimirPDF() {
+            window.print();
+        }
+
+        function limpiarCuestionario() {
+            if (confirm('¿Está seguro de que desea limpiar todo el cuestionario? Esta acción no se puede deshacer.')) {
+                // Limpiar campos de información general
+                document.getElementById('nombre').value = '';
+                document.getElementById('edad').value = '';
+                document.getElementById('curso').value = '';
+                document.getElementById('fecha').valueAsDate = new Date();
+                document.getElementById('establecimiento').value = '';
+                document.getElementById('evaluador').value = '';
+
+                // Limpiar todos los radio buttons
+                for (let i = 1; i <= 21; i++) {
+                    const radios = document.querySelectorAll(`input[name="item${i}"]`);
+                    radios.forEach(radio => radio.checked = false);
+                }
+
+                // Limpiar campos de análisis cualitativo
+                document.getElementById('fortalezas').value = '';
+                document.getElementById('mejoras').value = '';
+                document.getElementById('observaciones').value = '';
+
+                // Resetear resultados
+                calcularResultados();
+
+                alert('Cuestionario limpiado exitosamente.');
+            }
+        }
+
+        function generarInformePDF() {
+            const totalItems = 21;
+            let itemsCompletos = 0;
+            
+            for (let i = 1; i <= totalItems; i++) {
+                if (document.querySelector(`input[name="item${i}"]:checked`)) {
+                    itemsCompletos++;
+                }
+            }
+
+            if (itemsCompletos < totalItems) {
+                alert(`Por favor, complete todos los ítems antes de generar el informe.\nÍtems completados: ${itemsCompletos}/${totalItems}`);
+                return;
+            }
+
+            const nombre = document.getElementById('nombre').value || 'No especificado';
+            const edad = document.getElementById('edad').value || 'No especificada';
+            const curso = document.getElementById('curso').value || 'No especificado';
+            const fecha = document.getElementById('fecha').value || 'No especificada';
+            const establecimiento = document.getElementById('establecimiento').value || 'No especificado';
+            const evaluador = document.getElementById('evaluador').value || 'No especificado';
+
+            const total = parseInt(document.getElementById('totalPuntos').textContent);
+            const nivelGeneral = document.getElementById('nivelGeneral').textContent;
+
+            const dim1 = parseInt(document.getElementById('dim1Puntos').textContent);
+            const dim2 = parseInt(document.getElementById('dim2Puntos').textContent);
+            const dim3 = parseInt(document.getElementById('dim3Puntos').textContent);
+            const dim4 = parseInt(document.getElementById('dim4Puntos').textContent);
+
+            const fortalezas = document.getElementById('fortalezas').value || 'No especificadas';
+            const mejoras = document.getElementById('mejoras').value || 'No especificadas';
+            const observaciones = document.getElementById('observaciones').value || 'No especificadas';
+
+            let informe = `
+═══════════════════════════════════════════════════════════════
+INFORME DE EVALUACIÓN - ESCALA TFA
+Escala de Tolerancia a la Frustración para Adolescentes
+═══════════════════════════════════════════════════════════════
+
+DATOS DEL/LA ESTUDIANTE
+───────────────────────────────────────────────────────────────
+Nombre: ${nombre}
+Edad: ${edad}
+Curso: ${curso}
+Establecimiento: ${establecimiento}
+Fecha de evaluación: ${fecha}
+Evaluador/a: ${evaluador}
+
+RESULTADOS GENERALES
+───────────────────────────────────────────────────────────────
+Puntuación Total: ${total} / 105 puntos
+Nivel General: ${nivelGeneral}
+
+RESULTADOS POR DIMENSIÓN
+───────────────────────────────────────────────────────────────
+1. Regulación Emocional ante Dificultades
+   Puntuación: ${dim1}/35 (${Math.round((dim1/35)*100)}%)
+   Nivel: ${document.getElementById('dim1Nivel').textContent}
+
+2. Perseverancia y Manejo del Fracaso
+   Puntuación: ${dim2}/25 (${Math.round((dim2/25)*100)}%)
+   Nivel: ${document.getElementById('dim2Nivel').textContent}
+
+3. Flexibilidad Cognitiva y Adaptación
+   Puntuación: ${dim3}/25 (${Math.round((dim3/25)*100)}%)
+   Nivel: ${document.getElementById('dim3Nivel').textContent}
+
+4. Tolerancia Social y Manejo de Conflictos
+   Puntuación: ${dim4}/20 (${Math.round((dim4/20)*100)}%)
+   Nivel: ${document.getElementById('dim4Nivel').textContent}
+
+ANÁLISIS CUALITATIVO
+───────────────────────────────────────────────────────────────
+
+FORTALEZAS IDENTIFICADAS:
+${fortalezas}
+
+ÁREAS DE MEJORA IDENTIFICADAS:
+${mejoras}
+
+OBSERVACIONES ADICIONALES:
+${observaciones}
+
+RECOMENDACIONES GENERALES
+───────────────────────────────────────────────────────────────
+Con base en los resultados obtenidos, se sugiere:
+
+${generarRecomendaciones(total, dim1, dim2, dim3, dim4)}
+
+═══════════════════════════════════════════════════════════════
+Documento generado el ${new Date().toLocaleDateString('es-CL')}
+═══════════════════════════════════════════════════════════════
+            `;
+
+            // Crear ventana de impresión con el informe
+            const ventanaImpresion = window.open('', '', 'width=800,height=600');
+            ventanaImpresion.document.write(`
+                <!DOCTYPE html>
+                <html lang="es">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>Informe TFA - ${nombre}</title>
+                    <style>
+                        body {
+                            font-family: Arial, sans-serif;
+                            margin: 40px;
+                            line-height: 1.6;
+                            color: #333;
+                        }
+                        h1, h2, h3 {
+                            color: #33808d;
+                        }
+                        h1 {
+                            text-align: center;
+                            border-bottom: 3px solid #33808d;
+                            padding-bottom: 10px;
+                        }
+                        h2 {
+                            border-bottom: 2px solid #e0e0e0;
+                            padding-bottom: 5px;
+                            margin-top: 30px;
+                        }
+                        .info-section {
+                            background: #f5f5f5;
+                            padding: 15px;
+                            border-radius: 5px;
+                            margin: 20px 0;
+                        }
+                        .resultado {
+                            background: #e8f4f8;
+                            padding: 15px;
+                            border-left: 4px solid #33808d;
+                            margin: 15px 0;
+                        }
+                        .dimension {
+                            margin: 15px 0;
+                            padding: 10px;
+                            background: #f9f9f9;
+                            border-radius: 5px;
+                        }
+                        .recomendacion {
+                            margin: 10px 0;
+                            padding-left: 20px;
+                        }
+                        @media print {
+                            body { margin: 20px; }
+                        }
+                    </style>
+                </head>
+                <body>
+                    <h1>INFORME DE EVALUACIÓN - ESCALA TFA</h1>
+                    <p style="text-align: center; font-style: italic;">Escala de Tolerancia a la Frustración para Adolescentes</p>
+                    
+                    <div class="info-section">
+                        <h2>DATOS DEL/LA ESTUDIANTE</h2>
+                        <p><strong>Nombre:</strong> ${nombre}</p>
+                        <p><strong>Edad:</strong> ${edad}</p>
+                        <p><strong>Curso:</strong> ${curso}</p>
+                        <p><strong>Establecimiento:</strong> ${establecimiento}</p>
+                        <p><strong>Fecha de evaluación:</strong> ${fecha}</p>
+                        <p><strong>Evaluador/a:</strong> ${evaluador}</p>
+                    </div>
+
+                    <div class="resultado">
+                        <h2>RESULTADOS GENERALES</h2>
+                        <p><strong>Puntuación Total:</strong> ${total} / 105 puntos</p>
+                        <p><strong>Nivel General:</strong> ${nivelGeneral}</p>
+                    </div>
+
+                    <h2>RESULTADOS POR DIMENSIÓN</h2>
+                    
+                    <div class="dimension">
+                        <h3>1. Regulación Emocional ante Dificultades</h3>
+                        <p><strong>Puntuación:</strong> ${dim1}/35 (${Math.round((dim1/35)*100)}%)</p>
+                        <p><strong>Nivel:</strong> ${document.getElementById('dim1Nivel').textContent}</p>
+                    </div>
+
+                    <div class="dimension">
+                        <h3>2. Perseverancia y Manejo del Fracaso</h3>
+                        <p><strong>Puntuación:</strong> ${dim2}/25 (${Math.round((dim2/25)*100)}%)</p>
+                        <p><strong>Nivel:</strong> ${document.getElementById('dim2Nivel').textContent}</p>
+                    </div>
+
+                    <div class="dimension">
+                        <h3>3. Flexibilidad Cognitiva y Adaptación</h3>
+                        <p><strong>Puntuación:</strong> ${dim3}/25 (${Math.round((dim3/25)*100)}%)</p>
+                        <p><strong>Nivel:</strong> ${document.getElementById('dim3Nivel').textContent}</p>
+                    </div>
+
+                    <div class="dimension">
+                        <h3>4. Tolerancia Social y Manejo de Conflictos</h3>
+                        <p><strong>Puntuación:</strong> ${dim4}/20 (${Math.round((dim4/20)*100)}%)</p>
+                        <p><strong>Nivel:</strong> ${document.getElementById('dim4Nivel').textContent}</p>
+                    </div>
+
+                    <h2>ANÁLISIS CUALITATIVO</h2>
+                    
+                    <h3>Fortalezas identificadas:</h3>
+                    <p>${fortalezas.replace(/\n/g, '<br>')}</p>
+
+                    <h3>Áreas de mejora identificadas:</h3>
+                    <p>${mejoras.replace(/\n/g, '<br>')}</p>
+
+                    <h3>Observaciones adicionales:</h3>
+                    <p>${observaciones.replace(/\n/g, '<br>')}</p>
+
+                    <h2>RECOMENDACIONES GENERALES</h2>
+                    <div class="recomendacion">
+                        ${generarRecomendaciones(total, dim1, dim2, dim3, dim4).replace(/\n/g, '<br>')}
+                    </div>
+
+                    <p style="text-align: center; margin-top: 50px; font-size: 12px; color: #666;">
+                        Documento generado el ${new Date().toLocaleDateString('es-CL')}
+                    </p>
+                </body>
+                </html>
+            `);
+            ventanaImpresion.document.close();
+            
+            setTimeout(() => {
+                ventanaImpresion.print();
+            }, 500);
+        }
+
+        function generarRecomendaciones(total, dim1, dim2, dim3, dim4) {
+            let recomendaciones = [];
+
+            if (total >= 85) {
+                recomendaciones.push('• El/la estudiante muestra excelente tolerancia a la frustración.');
+                recomendaciones.push('• Continuar reforzando positivamente estas habilidades.');
+                recomendaciones.push('• Considerar al estudiante como modelo para compañeros/as.');
+            } else if (total >= 63) {
+                recomendaciones.push('• El/la estudiante presenta buena tolerancia a la frustración con áreas específicas de fortalecimiento.');
+                recomendaciones.push('• Implementar estrategias de refuerzo en dimensiones con menor puntuación.');
+            } else if (total >= 42) {
+                recomendaciones.push('• El/la estudiante requiere apoyo en desarrollo de tolerancia a la frustración.');
+                recomendaciones.push('• Implementar plan de acompañamiento socioemocional.');
+                recomendaciones.push('• Coordinar con equipo psicosocial del establecimiento.');
+            } else {
+                recomendaciones.push('• PRIORIDAD: El/la estudiante requiere intervención inmediata.');
+                recomendaciones.push('• Derivar a equipo especializado (psicólogo/a, orientador/a).');
+                recomendaciones.push('• Establecer plan de apoyo integral con participación familiar.');
+                recomendaciones.push('• Considerar evaluación adicional por profesionales de salud mental.');
+            }
+
+            const porcentajes = [
+                { dim: 'Regulación Emocional', valor: (dim1/35)*100 },
+                { dim: 'Perseverancia', valor: (dim2/25)*100 },
+                { dim: 'Flexibilidad Cognitiva', valor: (dim3/25)*100 },
+                { dim: 'Tolerancia Social', valor: (dim4/20)*100 }
+            ];
+
+            const dimensionMasBaja = porcentajes.reduce((min, p) => p.valor < min.valor ? p : min);
+
+            if (dimensionMasBaja.valor < 60) {
+                recomendaciones.push(`\nDimensión prioritaria: ${dimensionMasBaja.dim}`);
+                
+                if (dimensionMasBaja.dim === 'Regulación Emocional') {
+                    recomendaciones.push('• Enseñar técnicas de identificación y expresión emocional.');
+                    recomendaciones.push('• Implementar pausas activas y espacios de autorregulación.');
+                } else if (dimensionMasBaja.dim === 'Perseverancia') {
+                    recomendaciones.push('• Establecer metas pequeñas y alcanzables.');
+                    recomendaciones.push('• Celebrar el progreso y el esfuerzo sostenido.');
+                } else if (dimensionMasBaja.dim === 'Flexibilidad Cognitiva') {
+                    recomendaciones.push('• Practicar resolución de problemas con múltiples soluciones.');
+                    recomendaciones.push('• Fomentar el pensamiento divergente y la creatividad.');
+                } else if (dimensionMasBaja.dim === 'Tolerancia Social') {
+                    recomendaciones.push('• Desarrollar habilidades de comunicación asertiva.');
+                    recomendaciones.push('• Practicar técnicas de resolución pacífica de conflictos.');
+                }
+            }
+
+            return recomendaciones.join('\n');
+        }
+    </script>
+</body>
+</html>
